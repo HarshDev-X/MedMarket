@@ -1,50 +1,76 @@
-# MedMarket
+<h1 align="center">MedMarket</h1>
 
-**MedMarket** is a full-stack medicine discovery and marketplace web application designed to help customers discover medicines and connect with medicine vendors. It includes AI-assisted features, account authentication, medicine search, vendor inventory management, and checkout options.
+<p align="center">
+  AI-assisted medicine discovery and marketplace with customer, vendor and admin workflows.
+</p>
 
-> Live application: https://medmarketfrontend.vercel.app/search  
-> Backend service: https://medmarket-backend-db0t.onrender.com  
-> Repository: https://github.com/HarshDev-X/MedMarket
+<p align="center">
+  <a href="https://medmarketfrontend.vercel.app/search"><b>Live App</b></a> |
+  <a href="https://medmarket-backend-db0t.onrender.com"><b>Backend API</b></a> |
+  <a href="#features"><b>Features</b></a> |
+  <a href="#local-development"><b>Run Locally</b></a>
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB" />
+  <img src="https://img.shields.io/badge/Vite-646CFF?style=for-the-badge&logo=vite&logoColor=white" />
+  <img src="https://img.shields.io/badge/Node.js-339933?style=for-the-badge&logo=nodedotjs&logoColor=white" />
+  <img src="https://img.shields.io/badge/Express-000000?style=for-the-badge&logo=express&logoColor=white" />
+  <img src="https://img.shields.io/badge/MongoDB-47A248?style=for-the-badge&logo=mongodb&logoColor=white" />
+  <img src="https://img.shields.io/badge/Razorpay-0C2451?style=for-the-badge&logo=razorpay&logoColor=white" />
+  <img src="https://img.shields.io/badge/Vercel-000000?style=for-the-badge&logo=vercel&logoColor=white" />
+  <img src="https://img.shields.io/badge/Render-46E3B7?style=for-the-badge&logo=render&logoColor=black" />
+</p>
+
+---
+
+## Overview
+
+MedMarket is a full-stack web application that helps customers find medicines and connect with medicine vendors. Customers can search, add to cart and check out. Vendors manage their own inventory. Admins oversee the platform. An AI assistant (Groq) helps users discover medicines through chat.
 
 ## Features
 
 ### Customer
-- Account registration and login.
-- Google sign-in (when configured).
-- Medicine search and medicine detail browsing.
-- Cart and checkout flow.
-- Cash on Delivery (COD) option.
-- AI-assisted chat/recommendation features (availability depends on configured API and app functionality).
-- Location and weather-related features (when permissions and services are available).
+- Register and log in with email (JWT) or Google sign-in
+- Medicine search and medicine detail pages
+- Cart and checkout with **Razorpay** or **Cash on Delivery**
+- AI-assisted chat and medicine recommendations
 
 ### Vendor
-- Vendor dashboard.
-- Medicine/inventory management.
-- Add, update, and remove medicine listings.
-- Upload medicine images (Cloudinary configuration required).
+- Vendor dashboard for inventory management
+- Add, update and remove medicine listings
+- Medicine image uploads with **Cloudinary**
 
 ### Admin
-- Administrative dashboard and management functionality, according to the configured role and application routes.
+- Administrative dashboard and platform management, controlled by role-based access
 
-### Integrations
-- MongoDB Atlas for database hosting.
-- Render for backend hosting.
-- Vercel for frontend hosting.
-- Groq API for AI-powered features.
-- Google OAuth for sign-in.
-- Cloudinary for image storage.
-- Razorpay integration (verify test/live configuration before accepting payments).
+## How It Works
 
-## Technology Stack
+### Customer flow
 
-- **Frontend:** React, Vite
-- **Backend:** Node.js, Express.js
-- **Database:** MongoDB Atlas, Mongoose
-- **Authentication:** JWT, Google OAuth
-- **AI:** Groq SDK
-- **Image storage:** Cloudinary
-- **Payments:** Razorpay
-- **Deployment:** Vercel (frontend), Render (backend)
+```mermaid
+flowchart LR
+    A[Sign up / Log in] --> B[Search medicines]
+    B --> C[View details]
+    C --> D[Add to cart]
+    D --> E[Checkout]
+    E --> F{Payment method}
+    F -->|Online| G[Razorpay]
+    F -->|Cash| H[Cash on Delivery]
+    G --> I[Order placed]
+    H --> I
+```
+
+### Vendor flow
+
+```mermaid
+flowchart LR
+    A[Vendor login] --> B[Dashboard]
+    B --> C[Add medicine]
+    C --> D[Upload image to Cloudinary]
+    D --> E[Listing visible to customers]
+    B --> F[Edit or remove listing]
+```
 
 ## Architecture
 
@@ -61,20 +87,45 @@ flowchart TD
     B -. hosted on .-> R[Render]
 ```
 
+## Technology Stack
+
+| Layer | Technologies |
+| --- | --- |
+| Frontend | React, Vite |
+| Backend | Node.js, Express.js |
+| Database | MongoDB Atlas, Mongoose |
+| Authentication | JWT, Google OAuth, role-based access control |
+| AI | Groq API |
+| Media | Cloudinary |
+| Payments | Razorpay, Cash on Delivery |
+| Deployment | Vercel (frontend), Render (backend) |
+
+## Project Structure
+
+```
+MedMarket/
+├── backend/     Express API, database models, authentication, integrations
+├── frontend/    React + Vite web app
+└── README.md
+```
+
 ## Live Deployment
 
-| Component | Deployment |
-|---|---|
-| Frontend | https://medmarketfrontend.vercel.app/search |
-| Backend | https://medmarket-backend-db0t.onrender.com |
+| Component | URL |
+| --- | --- |
+| Frontend | [medmarketfrontend.vercel.app](https://medmarketfrontend.vercel.app/search) |
+| Backend | [medmarket-backend-db0t.onrender.com](https://medmarket-backend-db0t.onrender.com) |
 | Database | MongoDB Atlas |
+
+The backend runs on a free Render instance, so the first request after inactivity can take up to a minute.
 
 ## Local Development
 
 ### Prerequisites
+
 - Node.js and npm
-- MongoDB Atlas account or local MongoDB
-- Credentials for integrations you intend to use (Google OAuth, Groq, Cloudinary, Razorpay)
+- MongoDB Atlas account or a local MongoDB
+- Credentials for the integrations you want to use (Google OAuth, Groq, Cloudinary, Razorpay)
 
 ### 1. Clone the repository
 
@@ -90,9 +141,9 @@ cd backend
 npm install
 ```
 
-Create `backend/.env` with the required variables (never commit this file):
+Create `backend/.env` (never commit this file):
 
-```env
+```
 MONGO_URI=your_mongodb_connection_string
 JWT_SECRET=your_long_random_secret
 GROQ_API_KEY=your_groq_api_key
@@ -102,118 +153,47 @@ RAZORPAY_KEY_SECRET=your_razorpay_key_secret
 FRONTEND_URL=http://localhost:5173
 ```
 
-Start the backend:
-
 ```bash
 npm start
 ```
 
-The backend uses the platform-provided `PORT` when deployed and a fallback port locally, as configured in `server.js`.
-
 ### 3. Start the frontend
 
-Open a second terminal:
+In a second terminal:
 
 ```bash
 cd frontend
 npm install
 ```
 
-Create `frontend/.env` if your frontend code requires local environment configuration:
+Create `frontend/.env`:
 
-```env
+```
 VITE_API_URL=http://localhost:5001/api
 VITE_GOOGLE_CLIENT_ID=your_google_oauth_client_id
 ```
-
-> Confirm the local API port and variable names in the source before use. Do not expose backend secrets in frontend environment variables.
-
-Start Vite:
 
 ```bash
 npm run dev
 ```
 
-## Deployment Notes
+The app runs at `http://localhost:5173`.
 
-### Vercel
-- Set the root directory to `frontend`.
-- Use the Vite framework preset.
-- Build command: `npm run build`.
-- Output directory: `dist`.
-- Configure `VITE_API_URL` to the deployed API base URL, for example `https://medmarket-backend-db0t.onrender.com/api`.
-- Configure `VITE_GOOGLE_CLIENT_ID` if the frontend uses it.
-- Redeploy after changing environment variables.
+## Deployment
 
-### Render
-- Set root directory to `backend`.
-- Build command: `npm install`.
-- Start command: `npm start`.
-- Set the backend environment variables in Render's Environment settings.
-- Set `FRONTEND_URL` to the frontend origin (no path suffix).
-- Check service logs after deployment.
+**Frontend (Vercel):** root directory `frontend`, Vite preset, build command `npm run build`, output directory `dist`. Set `VITE_API_URL` to the deployed backend API URL.
 
-### MongoDB Atlas
-- Use a database user with a strong password and limited permissions.
-- Review Network Access rules regularly; avoid unrestricted access where possible and use an appropriate allowlist strategy for your deployment.
-- Never put a MongoDB connection string in frontend code or a public repository.
+**Backend (Render):** root directory `backend`, build command `npm install`, start command `npm start`. Add the backend environment variables in Render's Environment settings and set `FRONTEND_URL` to the frontend origin.
 
-## Security Checklist
+## Roadmap
 
-- [ ] Keep `.env` files out of Git.
-- [ ] Check `.gitignore` includes `.env`, `.env.*` as appropriate, and excludes only intended files (keep a safe example file if needed).
-- [ ] Rotate any API key or secret that was ever exposed in a public repository, screenshot, or chat.
-- [ ] Use a strong, unique `JWT_SECRET`.
-- [ ] Restrict MongoDB database-user permissions.
-- [ ] Review MongoDB Atlas IP/network rules and remove temporary/unneeded entries.
-- [ ] Keep Razorpay in test mode while testing; never expose `RAZORPAY_KEY_SECRET` to the browser.
-- [ ] Verify payment signatures and payment status on the backend before marking orders paid.
-- [ ] Keep Google OAuth origins restricted to the intended domains.
-- [ ] Review CORS configuration and allow only the intended frontend origins.
-- [ ] Validate uploads (type, size, and content where appropriate) and restrict Cloudinary upload permissions.
-- [ ] Do not rely on AI output as medical diagnosis or treatment advice; show appropriate safeguards and disclaimers.
-- [ ] Check dependency alerts and run `npm audit` regularly; review and fix findings rather than blindly applying changes.
+- [ ] Automated unit and integration tests
+- [ ] CI/CD pipeline with GitHub Actions
+- [ ] API documentation (Swagger / Postman collection)
+- [ ] Order history and vendor analytics
 
-## Demo Video Outline (2–3 minutes)
+## Author
 
-1. **Intro (10–15 seconds):** Introduce MedMarket and the problem it aims to address.
-2. **Customer flow (30–40 seconds):** Show registration/login, search, and a medicine detail page.
-3. **AI and discovery (25–30 seconds):** Demonstrate AI chat/recommendations and location/weather features if available.
-4. **Cart and checkout (20–25 seconds):** Add an item to the cart and show COD or a test checkout flow. Do not use real payment credentials.
-5. **Vendor flow (25–30 seconds):** Show vendor dashboard, listing management, and image upload.
-6. **Admin flow (15–20 seconds):** Show available admin management tools without revealing personal data.
-7. **Closing (10 seconds):** Show the live URL and briefly mention the stack.
+**Harsh Verma**, final-year B.Tech CSE student at GLA University
 
-## Suggested Screenshots
-
-Save screenshots in a folder such as `docs/screenshots/` and use descriptive filenames:
-
-- `home.png` — landing/home page
-- `search.png` — medicine search/results
-- `medicine-details.png` — medicine details
-- `ai-assistant.png` — AI assistant or recommendation
-- `cart-checkout.png` — cart/checkout
-- `vendor-dashboard.png` — vendor dashboard
-- `inventory.png` — inventory/listing management
-- `admin-dashboard.png` — admin dashboard
-
-Only include screenshots of features that are working. Blur/remove names, phone numbers, addresses, tokens, payment details, and other personal or confidential information.
-
-## Resume Description
-
-**MedMarket | Full-Stack Medicine Marketplace**  
-- Developed a full-stack medicine marketplace using React, Node.js, Express, and MongoDB Atlas with customer, vendor, and administrative workflows.
-- Integrated AI-assisted medicine discovery/chat using the Groq API and implemented medicine search, cart, and checkout workflows.
-- Implemented authentication using JWT and Google OAuth, with role-based application flows.
-- Integrated Cloudinary for image storage and Razorpay payment support, alongside Cash on Delivery.
-- Deployed the frontend on Vercel and backend on Render, with MongoDB Atlas as the hosted database.
-
-> Keep resume bullets aligned with features you have personally verified and can explain in an interview.
-
-## Disclaimer
-
-MedMarket is a medicine discovery/marketplace project. AI-generated content is informational and should not replace advice from a qualified healthcare professional. Availability, listings, and payment behavior depend on the deployed configuration and providers.
-
-## License
-
-Add a license file if you intend to make the repository open-source. Otherwise, clarify the repository's usage terms.
+[LinkedIn](https://www.linkedin.com/in/harsh-verma-dev) | [GitHub](https://github.com/HarshDev-X) | [LeetCode](https://leetcode.com/u/HarshDev-X)
